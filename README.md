@@ -1,26 +1,42 @@
-# 🧍 CSV-Driven Character Animation in Unity
+# Smartan Unity: CSV-Driven Animation
 
-This Unity project demonstrates a **runtime animation system** where a rigged character is animated based on data read from a **CSV file**. The CSV contains frame-by-frame motion data such as joint positions or bone rotations, which are parsed and applied directly in the scene. This allows dynamic animation without traditional animation clips.
+> Animates a rigged Unity character from a CSV of body keypoints, without animation clips.
 
-> 🔗 GitHub Repository: [Smartan-Unity](https://github.com/DURKESH-KUMAR/Smartan-Unity.git)
+Each CSV row describes one pose. The script converts the keypoints to 3D positions and rotates the character's spine, arms and legs to match.
 
----
+## Files
 
-## 📌 Project Highlights
+- `Assets/KeypointIKAnimator.cs` - loads the CSV and applies each pose
+- `Assets/AnimeNaturalEnvironment/` - environment art and camera scripts
 
-- ✅ Animate any rigged character using CSV motion data
-- ✅ Frame-by-frame animation via C# scripting
-- ✅ Easily extensible for AI/ML-generated or mocap-based data
-- ✅ Ideal for research, simulation, and procedural animation
+## Getting started
 
----
+```bash
+git clone https://github.com/DURKESH-KUMAR/Smartan-Unity.git
+cd Smartan-Unity
+git lfs pull
+```
 
-## 🧰 Built With
+Large files are stored with [Git LFS](https://git-lfs.com/), so install it first.
 
-- 🎮 **Unity Engine** (2021.3 LTS or above recommended)
-- 💻 **C#** Scripting
-- 📄 **CSV (Comma-Separated Values)** file as motion input
-- 🦴 **Humanoid or custom rigged character**
-- 🧠 **Transform manipulation** via script
+1. Install Unity **2022.3.62f1** through Unity Hub.
+2. In Unity Hub choose **Add project from disk** and select the project folder.
+3. Open a scene from the `Assets` folder and press **Play**.
 
----
+## Setting up a character
+
+1. Add `KeypointIKAnimator` to a character with a Mixamo-style skeleton.
+2. Assign the hips, spine, head, arm and leg bones in the Inspector.
+3. To use your own motion, replace the included `Assets/StreamingAssets/keypoints.csv`. Sample files are in the [smartan](https://github.com/DURKESH-KUMAR/smartan) repository.
+4. Adjust the settings if the pose looks wrong:
+
+| Setting | Purpose |
+| --- | --- |
+| `frameRate` | Seconds between frames (default 0.1) |
+| `heightScale`, `depthScale` | Convert keypoint units to Unity units |
+| `yOffset`, `zOffset` | Move the character |
+| `imageHeight` | Height of the source video in pixels |
+
+## Author
+
+**Durkesh Kumar S** - [GitHub](https://github.com/DURKESH-KUMAR) | [LinkedIn](https://www.linkedin.com/in/durkeshkumar)
